@@ -80,9 +80,22 @@ public String doWrite(@Selector String arg0, @Nullable String newValue) { ... }
 public String doDelete(@Selector String arg0) { ... }
 ```
 
-
-
 ## CustomHealthIndicator
+
+This a customization of an existing endpoint so it has to be attached to it. This done by implementing HealthIndicator.
+
+```java
+@Component
+public class CustomHealthIndicator implements HealthIndicator { ... }
+```
+
+And then it has to implement the health method:
+
+```java
+@Override
+public Health health() { ... }
+```
+
 
 
 
