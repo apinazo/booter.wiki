@@ -56,6 +56,31 @@ public class DemoEndpoint {
 }
 ```
 
+A custom endpoint must implement the following methods:
+
+```java
+// Returns all keys.
+// Example request: curl -i -X GET http://localhost:8001/actuator/demo
+@ReadOperation
+public Map<String, String> doRead() { ... }
+
+// Returns value for a given key.
+// Example request: curl -i -X GET http://localhost:8001/actuator/demo/key1
+@ReadOperation
+public String doReadKey(@Selector String arg0) { ... } 
+
+// Set a new value for a given key.
+// Example request: curl -i -X POST -H 'Content-Type: application/json' -d '{"newValue" : "value4"}' http://localhost:8001/actuator/demo/key1
+@WriteOperation
+public String doWrite(@Selector String arg0, @Nullable String newValue) { ... }
+
+// Removes a key.
+// Example request: curl -i -X DELETE http://localhost:8001/actuator/demo/key1
+@DeleteOperation
+public String doDelete(@Selector String arg0) { ... }
+```
+
+
 
 ## CustomHealthIndicator
 
