@@ -38,3 +38,15 @@ The Maven git commit plugin generates a file with all the info from the git repo
     </plugins>
 </build>
 ```
+
+# Using the plugin
+
+Every time the project is build - like in mvn package - a git.properties file will be created in the target/classes directory, containing all the info configured before.
+
+
+
+
+
+
+
+
