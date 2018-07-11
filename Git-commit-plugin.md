@@ -26,7 +26,7 @@ The Maven git commit plugin generates a file with all the info from the git repo
 		<prefix>git</prefix>
 		<verbose>false</verbose>
 		<generateGitPropertiesFile>true</generateGitPropertiesFile>
-        <generateGitPropertiesFilename>${project.build.outputDirectory}/git.properties</generateGitPropertiesFilename>
+                <generateGitPropertiesFilename>${project.build.outputDirectory}/git.properties</generateGitPropertiesFilename>
 		<format>json</format>
 		    <gitDescribe>
 		    <skip>false</skip>
