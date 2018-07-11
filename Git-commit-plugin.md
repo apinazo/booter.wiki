@@ -74,6 +74,34 @@ public class GitInfoController {
 }
 ```
 
+Now the info is available at the endpoint GET /git/info. An example response would be this:
+
+```json
+{
+    "git.branch": "develop",
+    "git.build.host": "Angels-MacBook-Pro.local",
+    "git.build.time": "2018-07-11T22:18:31+0200",
+    "git.build.user.email": "angelpinazo@gmail.com",
+    "git.build.user.name": "angel",
+    "git.build.version": "0.0.1-SNAPSHOT",
+    "git.closest.tag.commit.count": "",
+    "git.closest.tag.name": "",
+    "git.commit.id": "c6dfa673125da31f61b93da11629632184e06a1d",
+    "git.commit.id.abbrev": "c6dfa67",
+    "git.commit.id.describe": "c6dfa67-dirty",
+    "git.commit.id.describe-short": "c6dfa67-dirty",
+    "git.commit.message.full": "Add custom implementation of /health endpoint and a demo endpoint.",
+    "git.commit.message.short": "Add custom implementation of /health endpoint and a demo endpoint.",
+    "git.commit.time": "2018-07-09T23:31:39+0200",
+    "git.commit.user.email": "angelpinazo@gmail.com",
+    "git.commit.user.name": "angel",
+    "git.dirty": "true",
+    "git.remote.origin.url": "https://github.com/apinazo/booter.git",
+    "git.tags": ""
+}
+```
+The info comes from the last commit in the repository.
+
 # References
 
 * [DZone - Introducing the Maven git commit id Plugin](https://dzone.com/articles/maven-git-commit-id-plugin).
