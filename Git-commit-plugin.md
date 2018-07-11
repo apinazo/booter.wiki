@@ -41,13 +41,13 @@ The Maven git commit plugin generates a file with all the info from the git repo
 
 # Generating the git data
 
-Every time the project is build - like in mvn package - a git.properties file will be created in the target/classes directory, containing all the info configured before. In this example it will have JSON format.
+Every time the project is build - like in `mvn package` - a `git.properties` file will be created in the `target/classes` directory, containing all the info configured before. In this example it will have JSON format.
 
 Consecuently, that file will be also packaged and available to the application.
 
 # Consuming the git data
 
-Any class from the application could read de git.properties JSON formatted file. An example use is to serve the info in a REST service.
+Any class from the application could read the `git.properties` JSON formatted file. An example use is to serve the info in a REST service.
 
 ```java
 @RestController
@@ -74,7 +74,7 @@ public class GitInfoController {
 }
 ```
 
-Now the info is available at the endpoint GET /git/info. An example response would be this:
+Now the info is available at the endpoint `GET /git/info`. An example response would be this:
 
 ```json
 {
