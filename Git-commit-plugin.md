@@ -39,14 +39,18 @@ The Maven git commit plugin generates a file with all the info from the git repo
 </build>
 ```
 
-# Using the plugin
+# Generating the git data
 
-Every time the project is build - like in mvn package - a git.properties file will be created in the target/classes directory, containing all the info configured before.
+Every time the project is build - like in mvn package - a git.properties file will be created in the target/classes directory, containing all the info configured before. In this example it will have JSON format.
+
+Consecuently, that file will be also packaged and available to the application.
+
+# Consuming the git data
+
+Any class from the application could read de git.properties JSON formatted file.
 
 
+# References
 
-
-
-
-
+* [DZone - Introducing the Maven git commit id Plugin](https://dzone.com/articles/maven-git-commit-id-plugin).
 
