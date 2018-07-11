@@ -47,8 +47,32 @@ Consecuently, that file will be also packaged and available to the application.
 
 # Consuming the git data
 
-Any class from the application could read de git.properties JSON formatted file.
+Any class from the application could read de git.properties JSON formatted file. An example use is to serve the info in a REST service.
 
+```java
+@RestController
+@RequestMapping("/git")
+public class GitInfoController {
+
+    @GetMapping("/info")
+    public String versionInformation() {
+
+        ClassLoader classLoader = getClass().getClassLoader();
+
+        File file = new File(classLoader.getResource("git.properties").getFile());
+
+        String info;
+
+        try {
+            info = FileUtils.readFileToString(file, "UTF-8");
+        } catch (IOException e) {
+            info = "No info could be retrieved";
+        }
+
+        return info;
+    }
+}
+```
 
 # References
 
