@@ -1,19 +1,18 @@
-#Overview
+# Overview
 
-#Spring application live cycle
+# Spring application live cycle
 
+# Implementing application listeners
 
-#Implementing application listeners
+## ApplicationEnvironmentPreparedEvent
 
-##ApplicationEnvironmentPreparedEvent
+## ApplicationFailedEvent
 
-##ApplicationFailedEvent
+## ApplicationPreparedEvent
 
-##ApplicationPreparedEvent
+## ApplicationReadyEvent
 
-##ApplicationReadyEvent
+## ApplicationStartingEvent
 
-##ApplicationStartingEvent
-
-##ApplicationStartedEvent
+## ApplicationStartedEvent
 
