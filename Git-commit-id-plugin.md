@@ -106,4 +106,5 @@ The info comes from the last commit in the repository.
 
 * [maven-git-commit-id-plugin in GitHub](https://github.com/ktoso/maven-git-commit-id-plugin).
 * [DZone - Introducing the Maven git commit id Plugin](https://dzone.com/articles/maven-git-commit-id-plugin).
+* [Injecting Git Information Into Spring](https://www.baeldung.com/spring-git-information).
 
