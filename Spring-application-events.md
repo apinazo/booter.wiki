@@ -14,17 +14,35 @@ As stated in the Spring reference guide, the application events are sent in this
 
 # Implementing application listeners
 
-## ApplicationStartingEvent
+## Before context is available
 
-## ApplicationEnvironmentPreparedEvent
+Some events ocurr before the Spring context is ready, so they can't be beans nor use any other Spring beans. Thus they have to be configured in special ways.
 
-## ApplicationPreparedEvent
+They both are complementary - you can use either one of them but only one.
 
-## ApplicationStartedEvent
+### spring.factories
 
-## ApplicationReadyEvent
+This is special file can be used to register an ApplicationListener. The file is located at:
 
-## ApplicationFailedEvent
+`resources/META-INF/spring.factories`
+
+A listener is registered as in the example:
+
+`# Listeners that are initialized before context is ready.
+org.springframework.context.ApplicationListener=es.apinazo.booter.events.ApplicationPreparedEventListener`
+
+### At app building
+
+Alternatively, the listeners can be registered when the SpringApplication is being built:
+
+`SpringApplication app = new SpringApplication(BooterApplication.class);`
+
+`app.addListeners(`
+    `new ApplicationStartingEventListener(),`
+    `new ApplicationEnvironmentPreparedEventListener());`
+
+## After context is available
+
 
 
 # References
