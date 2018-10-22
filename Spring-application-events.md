@@ -30,7 +30,7 @@ They both are complementary - you can use either one of them but only one.
 
 ### spring.factories
 
-This is special file can be used to register an ApplicationListener. The file is located at: `resources/META-INF/spring.factories`.
+This special file can be used to register an ApplicationListener. The file is located at: `resources/META-INF/spring.factories`.
 
 A listener is registered as in the example:
 
