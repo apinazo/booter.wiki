@@ -22,24 +22,26 @@ They both are complementary - you can use either one of them but only one.
 
 ### spring.factories
 
-This is special file can be used to register an ApplicationListener. The file is located at:
-
-```resources/META-INF/spring.factories```
+This is special file can be used to register an ApplicationListener. The file is located at: `resources/META-INF/spring.factories`.
 
 A listener is registered as in the example:
 
-```# Listeners that are initialized before context is ready.
-org.springframework.context.ApplicationListener=es.apinazo.booter.events.ApplicationPreparedEventListener```
+```
+# Listeners that are initialized before context is ready.
+org.springframework.context.ApplicationListener=es.apinazo.booter.events.ApplicationPreparedEventListener
+```
 
 ### At app building
 
 Alternatively, the listeners can be registered when the SpringApplication is being built:
 
-```SpringApplication app = new SpringApplication(BooterApplication.class);
+```java
+SpringApplication app = new SpringApplication(BooterApplication.class);
 
 app.addListeners(
     new ApplicationStartingEventListener(),
-    new ApplicationEnvironmentPreparedEventListener());```
+    new ApplicationEnvironmentPreparedEventListener());
+```
 
 ## After context is available
 
