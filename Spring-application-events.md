@@ -1,5 +1,7 @@
 # Overview
 
+The project implements some examples of how to listen to the Spring application events and how to configure the listeners.
+
 # Spring application live cycle
 
 As stated in the Spring reference guide, the application events are sent in this order:
