@@ -16,6 +16,12 @@ As stated in the Spring reference guide, the application events are sent in this
 
 ## Before context is available
 
+Events of this kind:
+
+* ApplicationStartingEvent
+* ApplicationEnvironmentPreparedEvent
+* ApplicationPreparedEvent
+
 Some events ocurr before the Spring context is ready, so they can't be beans nor use any other Spring beans. Thus they have to be configured in special ways.
 
 They both are complementary - you can use either one of them but only one.
@@ -45,7 +51,30 @@ app.addListeners(
 
 ## After context is available
 
+Events of this kind:
 
+* ApplicationFailedEvent
+* ApplicationReadyEvent
+* ApplicationStartedEvent
+
+In this case, registration can be done in two ways:
+
+* In the app building with `addListeners()`.
+* Or with a bean that implements `ApplicationListener`of the event to listen.
+
+The second way is shown in this example:
+
+```java
+@Slf4j
+@Component
+public class ApplicationStartedEventListener implements ApplicationListener<ApplicationStartedEvent> {
+
+    @Override
+    public void onApplicationEvent(ApplicationStartedEvent applicationStartedEvent) {
+        log.info("[EVENTS] Caught ApplicationStartedEvent");
+    }
+}
+```
 
 # References
 
