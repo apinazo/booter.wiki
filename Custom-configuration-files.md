@@ -54,3 +54,11 @@ public class CustomEnvironmentPostProcessor implements EnvironmentPostProcessor 
 Note that - as this a totally custom implementation - it could load several configuration files at once or add support for `properties` files if the `yml` file is not found and so on.
 
 ## Configuring the post processor
+
+As noticed, the `CustomEnvironmentPostProcessor` is not a Spring bean. Obviously, the configuration files must be loaded befor the context and environment are ready. Thus the post processor must be registered before that. This is done in the `spring.factories` file this way:
+
+```properties
+# Custom environment post processors.
+# This one loads additional configuration from a extra-config.yml file. Application start will fail if not found.
+org.springframework.boot.env.EnvironmentPostProcessor=es.apinazo.booter.configuration.CustomEnvironmentPostProcessor
+```
