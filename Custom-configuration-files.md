@@ -13,7 +13,7 @@ A Spring Boot app can be configured to load configuration files other than the d
 
 ## Custom environment post processor
 
-The way to load a custom configuration file is from an EnvironmentPostProccessor. Here is an example of one that loads a file named `extra-config.yml` into the environment. 
+The way to load a custom configuration file is from an `EnvironmentPostProccessor`. Here is an example of one that loads a file named `extra-config.yml` into the environment. 
 
 ```java
 public class CustomEnvironmentPostProcessor implements EnvironmentPostProcessor {
