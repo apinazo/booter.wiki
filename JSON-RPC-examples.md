@@ -92,3 +92,6 @@ The response to the request will be something like this:
 {"jsonrpc":"2.0","id":0,"result":"Hello, John Doe"}
 ```
 
+# Testing
+
+Integration tests are implemented in the `SampleRPRCServiceIntegrationTest` class.
