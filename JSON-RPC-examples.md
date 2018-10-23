@@ -94,4 +94,33 @@ The response to the request will be something like this:
 
 # Testing
 
-Integration tests are implemented in the `SampleRPRCServiceIntegrationTest` class.
+Unit testing of the example makes no sense since it is ver simple. But integration tests are very interesting to demonstrate how JSON-RPC works. Some are implemented in the `SampleRPRCServiceIntegrationTest` class.
+
+The tests uses RestAssured as a HTTP test client, like in this example:
+
+```java
+@Test
+public void testSayHello() {
+
+    // Build the data to send to the service.
+    Map<String,Object> payload = new HashMap<>();
+    payload.put("id", "0"); // id is mandatory.
+    payload.put("method", "sayHello");
+    payload.put("params", new ArrayList<>(Arrays.asList(userName)));
+
+    // Do the request.
+    given()
+        .filter(new RequestLoggingFilter()) // Log request details.
+        .filter(new ResponseLoggingFilter()) // Same for response.
+        .contentType("application/json")
+        .body(payload) // Auto converted to JSON.
+    .when()
+        .post("http://localhost:" + serverPort + "/rpc/sample")
+    .then()
+        .statusCode(200)
+        .body(containsString(userName));
+    }
+```
+
+
+
