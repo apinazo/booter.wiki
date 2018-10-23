@@ -85,3 +85,10 @@ Same request, using named params:
 ```shell
 curl -i -H "Content-Type: application/json" -d "{\"id\":0, \"method\":\"sayHello\", \"params\":{\"name\":\"John Doe\"} }" http://localhost:8001/rpc/sample
 ```
+
+The response to the request will be something like this:
+
+```json
+{"jsonrpc":"2.0","id":0,"result":"Hello, John Doe"}
+```
+
