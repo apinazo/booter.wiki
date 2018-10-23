@@ -1,15 +1,15 @@
 # Overview
 
-The app implements a demo of loading configurations from files with non standard names.
+The app implements a demo of loading configurations from not standard files.
 
 # Loading custom configuration files
 
-A Spring Boot app can be configured to load configuration files other than the standard application and bootstrap. But in order to do so, an environment post processor must be defined. That class will:
+A Spring Boot app can be configured to load configuration files other than the default application and bootstrap. But in order to do so, an environment post processor must be defined. That class will:
 
-* Know the path to the custom configuration file to load.
-* Read it.
-* Convert its contents to Spring properties.
-* Load them into the environment, as a resource under a defined name/prefix.
+* Know the path to the custom configuration file or files to load.
+* Read them.
+* Convert their contents to a Spring property source.
+* Load the properties into the environment, as a resource, under a defined name/prefix.
 
 ## Custom environment post processor
 
@@ -51,11 +51,11 @@ public class CustomEnvironmentPostProcessor implements EnvironmentPostProcessor 
     }
 }
 ```
-Note that - as this a totally custom implementation - it could load several configuration files at once or add support for `properties` files if the `yml` file is not found and so on.
+Note that - as this is a totally custom implementation - it could load several configuration files at once or add support for `properties` files if the `yml` file is not found and so on.
 
 ## Configuring the post processor
 
-As noticed, the `CustomEnvironmentPostProcessor` is not a Spring bean. Obviously, the configuration files must be loaded befor the context and environment are ready. Thus the post processor must be registered before that. This is done in the `spring.factories` file this way:
+As noticed, the `CustomEnvironmentPostProcessor` is not a Spring bean. Obviously, the configuration files must be loaded before the context and environment are ready. Thus the post processor must be registered before that. This is done in the `spring.factories` file this way:
 
 ```properties
 # Custom environment post processors.
