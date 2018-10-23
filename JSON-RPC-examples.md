@@ -2,18 +2,15 @@
 
 JSON-RPC could be more useful than REST in inter-service communications, since it will reduce the traffic overload and gives a simple way to expose services, avoiding all the REST verbosity.
 
-Here is an example of how to use it.
+Here is an example of how to use it, as it's implemented in Booter.
 
 # Configuration
 
 ## Dependencies
 
-I'll be using a third party library as it's easy and simple. Just add this dependency to the `pom.xml`.
+I'll be using the third party library [jsonrpc4j](https://github.com/briandilley/jsonrpc4j) as it's easy and simple. Just add this dependency to the `pom.xml`.
 
 ```xml
-<!-- jsonrpc4j
-For creating JSON-RPC services.
-https://github.com/briandilley/jsonrpc4j -->
 <dependency>
     <groupId>com.github.briandilley.jsonrpc4j</groupId>
     <artifactId>jsonrpc4j</artifactId>
@@ -30,9 +27,10 @@ The interface just define the service's methods.
 ```java
 public interface SampleRPCService {
 
-    String sayHelloWorld(@JsonRpcParam(value = "name") String name);
+    String sayHello(@JsonRpcParam(value = "name") String name);
 }
 ```
+
 The `@JsonRpcParam(value = "name")` gives a name to the parameter, in the JSON-RPC requests.
 
 The implementation of the service could be this one:
@@ -41,8 +39,8 @@ The implementation of the service could be this one:
 @Service
 public class SampleRPRCServiceImpl implements SampleRPCService {
 
-    public String sayHelloWorld(String name) {
-        return "Hello world, " + name;
+    public String sayHello(String name) {
+        return "Hello, " + name;
     }
 }
 ```
@@ -73,16 +71,16 @@ The `name = "/rpc/sample"` declares the path the service will have in the contex
 Once the app is up, consuming the service is very similar to doing so with a REST service. 
 
 * The path is the one defined in the bean. In this example: `/rpc/sample`.
-* The payload will content the name
+* The payload will content the name of the remote service and its params.
 
-     * Example request:
-     * curl -v -H "Content-Type: application/json" -d "{\"id\":0, \"method\":\"sayHelloWorld\", \"params\":[\"John Doe\"]}" http://localhost:8001/rpc/sample
-     *
-     * Request using named params:
-     * curl -i -H "Content-Type: application/json" -d "{\"id\":0, \"method\":\"sayHelloWorld\", \"params\":{\"name\":\"John Doe\"} }" http://localhost:8001/rpc/sample
+Example request:
 
+```shell
+curl -v -H "Content-Type: application/json" -d "{\"id\":0, \"method\":\"sayHello\", \"params\":[\"John Doe\"]}" http://localhost:8001/rpc/sample
+```
 
+Same request, using named params:
 
-
-
-
+```shell
+curl -i -H "Content-Type: application/json" -d "{\"id\":0, \"method\":\"sayHello\", \"params\":{\"name\":\"John Doe\"} }" http://localhost:8001/rpc/sample
+```
