@@ -71,6 +71,7 @@ The `name = "/rpc/sample"` declares the path the service will have in the contex
 Once the app is up, consuming the service is very similar to doing so with a REST service. 
 
 * The path is the one defined in the bean. In this example: `/rpc/sample`.
+* The HTTP method will always be POST.
 * The payload will content the name of the remote service and its params.
 
 Example request:
