@@ -15,5 +15,18 @@ https://github.com/briandilley/jsonrpc4j -->
 </dependency>
 ```
 
+## Service
+
+
+## Configuration
+
+
+# Consuming the service
+
+request examples
+
+
+
+
 
 
