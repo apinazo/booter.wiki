@@ -41,6 +41,8 @@ A real DB could be MySQL. Importing the connector allows defining a datasource f
 
 ## JPA
 
+Spring Data JPA it's configured as shown below. Maybe the most important property is `ddl-auto` which says what to do with the DB at application startup: update it, create new tables and relationships, or drop them all and create everything after that.
+
 ```yaml
 spring:
   jpa:
@@ -51,6 +53,8 @@ spring:
 ```
 
 ## Datasource
+
+By default, only a single datasource is configured in a Spring Boot application and it will be on a bean of type `Datasource`, with the name `datasource`. It can be injected where needed. 
 
 ```yaml
 spring:
@@ -63,14 +67,11 @@ spring:
 
 ## Logging configuration.
 
+This extract from the logging configuration shows how to do to make Hibernate to log SQL queries and besides log the real values used in the query parameters.
+
 ```yaml
 logging:
   level:
-    es.apinazo: TRACE # Level by package.
-    es.apinazo.booter.metrics: INFO
     org.hibernate.SQL: DEBUG # To show SQL queries.
     org.hibernate.type.descriptor.sql.BasicBinder: TRACE # And their param values.
-    root: INFO # Global level for anything that doesn't match the level by package.
 ```
-
-
