@@ -1,5 +1,7 @@
 # Overview
 
+This shows how to add a simple datasource to the project.
+
 # Dependencies
 
 ## Spring Data JPA
