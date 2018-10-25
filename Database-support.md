@@ -41,15 +41,14 @@ A real DB could be MySQL. Importing the connector allows defining a datasource f
 
 ## JPA
 
+```yaml
 spring:
-
-  # JPA.
   jpa:
     hibernate:
       show-sql: false # Hide Hibernate logs but if log level is DEBUG this will be ignored.
       format-sql: true # Beautify ugly Hibernate queries.
       ddl-auto: update # none, update, create, create-drop.
-
+```
 
 ## Datasource
 
