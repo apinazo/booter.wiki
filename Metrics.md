@@ -61,4 +61,10 @@ Metrics for a given tag and value:
 
 `http://localhost:8000/actuator/metrics/page.visitors?tag=age:30s`
 
+## What is this useful for
 
+Custom metrics are very interesting for:
+
+* Audit purposes.
+* Count number of executions of a business logic.
+* Expose counters based on data persisted in a BBDD or a logs system.
