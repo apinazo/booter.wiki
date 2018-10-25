@@ -6,7 +6,7 @@ This shows how to add a simple datasource to the project.
 
 ## Spring Data JPA
 
-To have this working, we'll need to import the starter-data-jpa dependency. It adds DB support, JPA and autoconfigured datasources. Moreover adds HikariCP connection pool, preferred by Spring Boot by its high performance.
+To have this working, we'll need to import the `starter-data-jpa` dependency. It adds DB support, JPA and autoconfigured datasources. Moreover adds HikariCP connection pool, preferred by Spring Boot by its high performance.
 
 ```xml
 <dependency>
@@ -17,7 +17,7 @@ To have this working, we'll need to import the starter-data-jpa dependency. It a
 
 ## In memory database with H2
 
-An in memory DB is very useful for tests. In booter it's also used as a default database for the application - unless a different datasource is defined.
+An in memory DB is very useful for tests. In Booter it's also used as a default database for the application - unless a different datasource is defined.
 
 If Spring Boot developer tools are in the classpath the H2 web console will be enabled at the endpoint `/h2-console`, with the user and password defined in the datasource.
 
